@@ -1,0 +1,4 @@
+#!/bin/bash
+# Simple wrapper - user should have Gradle installed or use Android Studio
+echo "Please run with Gradle or open this project in Android Studio."
+echo "Example: ./gradlew assembleDebug"

@@ -1,0 +1,47 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.gearvr.compat.runtime">
+
+    <!-- Permissions we may need on Mirage Solo for full VR runtime behavior -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <!-- Declare VR features so the system treats us as a VR runtime -->
+    <uses-feature android:name="android.hardware.vr.headtracking" android:required="false" />
+    <uses-feature android:name="oculus.hardware.standalone_vr" android:required="false" />
+
+    <application
+        android:allowBackup="false"
+        android:label="Gear VR Compatibility Runtime"
+        android:icon="@android:drawable/ic_menu_compass"
+        android:theme="@android:style/Theme.DeviceDefault">
+
+        <!-- The main service that provides head tracking data via shared memory -->
+        <service
+            android:name=".TrackingService"
+            android:exported="true"
+            android:process=":tracking"
+            android:permission="com.gearvr.compat.runtime.TRACKING_SERVICE" />
+
+        <!-- Future: VrRuntimeService / compositor service will go here -->
+
+        <!-- Optional activity for settings / diagnostics -->
+        <activity
+            android:name=".CompatRuntimeActivity"
+            android:exported="true"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+
+</manifest>
+
+        <!-- Compositor / Runtime Service -->
+        <service
+            android:name=".VrRuntimeService"
+            android:exported="true"
+            android:process=":runtime"
+            android:permission="com.gearvr.compat.runtime.RUNTIME_SERVICE" />
